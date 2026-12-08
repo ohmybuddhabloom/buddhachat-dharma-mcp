@@ -1,0 +1,33 @@
+{
+  "name": "@buddhachat/dharma-mcp",
+  "version": "1.0.0",
+  "description": "Official Model Context Protocol (MCP) server for BuddhaChat — search 64 structured trilingual Buddhist & mindfulness guides, FAQs, scriptures, and verified monastic talks.",
+  "type": "module",
+  "bin": {
+    "buddhachat-dharma-mcp": "./index.mjs"
+  },
+  "scripts": {
+    "start": "node ./index.mjs",
+    "test": "node --test ./index.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "buddhism",
+    "dharma",
+    "meditation",
+    "mindfulness",
+    "sutras",
+    "buddhachat"
+  ],
+  "homepage": "https://www.buddhachat.online/dharma/en/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ohmybuddhabloom/buddhachat-dharma-mcp.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
