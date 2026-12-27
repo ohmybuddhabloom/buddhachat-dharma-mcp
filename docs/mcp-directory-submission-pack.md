@@ -133,7 +133,7 @@ printf '%s\n%s\n%s\n' \
   Adds `@buddhachat/dharma-mcp` (`https://github.com/ohmybuddhabloom/buddhachat-dharma-mcp`), an open-source (MIT), zero-dependency, read-only MCP server for BuddhaChat's structured trilingual Buddhist scripture and mindfulness knowledge base (64 themes in English, Simplified Chinese, and Traditional Chinese).
 
   ### Checklist
-  - [x] Published on npm (`@buddhachat/dharma-mcp`) and runnable via `npx -y @buddhachat/dharma-mcp`
+  - [ ] Published on npm (`@buddhachat/dharma-mcp`) and verified runnable via `npx -y @buddhachat/dharma-mcp` *(check after npm publish completes)*
   - [x] Zero runtime dependencies, local offline-ready stdio transport, no API key required
   - [x] Declares `readOnlyHint: true` tool annotations and supports `initialize`, `ping`, `tools/list`, `tools/call`, `resources/list`, and `resources/read`
   - [x] Clear bilingual README with Claude Desktop, Cursor, and Windsurf configuration examples

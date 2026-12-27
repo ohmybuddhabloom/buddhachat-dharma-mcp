@@ -145,6 +145,10 @@ test('handles MCP lifecycle, protocol negotiation, ping, tools, and resources', 
 test('enforces fail-closed L1 boundary validation on malformed RPC inputs', () => {
   assert.equal(handleRpc(null).error.code, -32600);
   assert.equal(handleRpc([]).error.code, -32600);
+  assert.equal(handleRpc({ id: 1, method: 'ping' }).error.code, -32600);
+  assert.equal(handleRpc({ jsonrpc: '1.0', id: 2, method: 'ping' }).error.code, -32600);
+  assert.equal(handleRpc({ jsonrpc: 2, id: 3, method: 'tools/list' }).error.code, -32600);
+  assert.equal(handleRpc({ method: 'notifications/initialized' }).error.code, -32600);
   assert.equal(handleRpc({ jsonrpc: '2.0', id: 1 }).error.code, -32600);
   assert.equal(handleRpc({ jsonrpc: '2.0', id: {}, method: 'ping' }).error.code, -32600);
 

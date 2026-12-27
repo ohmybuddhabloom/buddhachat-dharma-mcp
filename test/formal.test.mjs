@@ -19,17 +19,18 @@ import {
  * Formal Scope:
  * 1. Request Envelope & Method Space:
  *    - 4 non-object envelopes (null, array, primitive string, number)
- *    - 3 invalid id shapes × 2 methods
- *    - 8 method classes × 3 id presence modes (number id, string id, omitted id)
+ *    - 3 invalid id shapes × 2 methods (6 states)
+ *    - 4 invalid jsonrpc versions (undefined, '1.0', '', 2) × 3 methods (12 states)
+ *    - 8 method classes × 3 id presence modes (number id, string id, omitted id) (24 states)
  * 2. Initialize Protocol Negotiation:
- *    - Exhaustive over all SUPPORTED_PROTOCOL_VERSIONS + unsupported/non-string versions
+ *    - Exhaustive over all SUPPORTED_PROTOCOL_VERSIONS + unsupported/non-string versions (7 states)
  * 3. tools/call Parameter Matrix (Cartesian Product):
  *    - search_dharma_topics: query class (5) × lang class (6) × limit class (8) = 240 states
  *    - get_dharma_guide: slug class (6) × lang class (6) = 36 states
  *    - list_dharma_groups: group class (4) × lang class (6) = 24 states
  * 4. Complete Domain Bijection:
  *    - Exhaustive over all 64 topics × 3 canonical langs = 192 guide states
- *    - Exhaustive over all 64 topic resource URIs + catalog + 2 invalid URIs = 67 resource states
+ *    - Exhaustive over all 65 valid MCP resources (1 catalog + 64 topics) + 2 invalid URIs = 67 resource read states
  */
 
 function expectedToolCallStatus(toolName, args) {
@@ -84,6 +85,16 @@ test('F1: bounded exhaustive model check of JSON-RPC envelope & method transitio
     }
   }
 
+  for (const badVersion of [undefined, '1.0', '', 2]) {
+    for (const method of ['initialize', 'ping', 'notifications/initialized']) {
+      const msg = badVersion === undefined ? { id: 1, method } : { jsonrpc: badVersion, id: 1, method };
+      const r = handleRpc(msg);
+      assert.equal(r.error.code, -32600);
+      assert.equal(r.id, 1);
+      checkedStates += 1;
+    }
+  }
+
   const methodSpecs = [
     { method: 'initialize', expectWithId: 'RESULT', expectNoId: 'RESULT' },
     { method: 'ping', expectWithId: 'RESULT', expectNoId: 'NULL' },
@@ -120,7 +131,7 @@ test('F1: bounded exhaustive model check of JSON-RPC envelope & method transitio
     checkedStates += 1;
   }
 
-  assert.equal(checkedStates, 41);
+  assert.equal(checkedStates, 53);
 });
 
 test('F2: bounded exhaustive Cartesian verification of tools/call parameter state space (300 states)', () => {
@@ -202,7 +213,7 @@ test('F2: bounded exhaustive Cartesian verification of tools/call parameter stat
   assert.equal(checkedStates, 300);
 });
 
-test('F3: exhaustive domain bijection over all 64 topics × 3 languages and 67 MCP resources (259 states)', () => {
+test('F3: exhaustive domain bijection over all 64 topics × 3 languages and 65 valid MCP resources + 2 invalid URIs (259 states)', () => {
   let checkedStates = 0;
 
   for (const topic of TOPICS) {

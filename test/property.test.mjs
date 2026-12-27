@@ -138,15 +138,18 @@ test('P4: handleRpc never throws on fuzzed JSON-RPC inputs and preserves JSON-RP
   ];
   const toolNames = ['search_dharma_topics', 'get_dharma_guide', 'list_dharma_groups', 'nonexistent', 42, null];
 
+  const versions = ['2.0', '2.0', '2.0', '2.0', '1.0', '', undefined, 2];
+
   for (let i = 0; i < 400; i += 1) {
     const method = pick(rng, methods);
     const id = pick(rng, [i, `req-${i}`, null, undefined]);
     const toolName = pick(rng, toolNames);
+    const version = pick(rng, versions);
     const msg =
       rng() < 0.1
         ? pick(rng, [null, 'str', 42, []])
         : {
-            jsonrpc: '2.0',
+            ...(version !== undefined ? { jsonrpc: version } : {}),
             ...(id !== undefined ? { id } : {}),
             method,
             params:
@@ -167,7 +170,9 @@ test('P4: handleRpc never throws on fuzzed JSON-RPC inputs and preserves JSON-RP
           };
 
     const resp = handleRpc(msg);
-    if (typeof method === 'string' && method.startsWith('notifications/') && msg && typeof msg === 'object' && !Array.isArray(msg)) {
+    if (msg && typeof msg === 'object' && !Array.isArray(msg) && msg.jsonrpc !== '2.0') {
+      assert.equal(resp?.error?.code, -32600);
+    } else if (typeof method === 'string' && method.startsWith('notifications/') && msg && typeof msg === 'object' && !Array.isArray(msg)) {
       assert.equal(resp, null);
     } else if (resp !== null) {
       assert.equal(resp.jsonrpc, '2.0');

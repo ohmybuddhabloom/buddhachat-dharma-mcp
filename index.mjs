@@ -471,10 +471,13 @@ export function handleRpc(msg) {
   if (!msg || typeof msg !== 'object' || Array.isArray(msg)) {
     return jsonRpcError(null, -32600, 'Invalid Request: expected JSON object');
   }
-  const { id, method, params } = msg;
+  const { jsonrpc, id, method, params } = msg;
   const hasId = id !== undefined;
   if (hasId && id !== null && typeof id !== 'string' && typeof id !== 'number') {
     return jsonRpcError(null, -32600, 'Invalid Request: "id" must be string, number, or null');
+  }
+  if (jsonrpc !== '2.0') {
+    return jsonRpcError(hasId ? id : null, -32600, 'Invalid Request: "jsonrpc" must be "2.0"');
   }
   if (typeof method !== 'string' || !method.trim()) {
     return hasId ? jsonRpcError(id, -32600, 'Invalid Request: "method" must be a non-empty string') : null;
