@@ -267,3 +267,9 @@ test('guides separate scripture from commentary and practice from health promise
     assert.match(text, /专业|医生/);
   }
 });
+
+test('JSON-RPC notifications must not generate replies, even for known methods', () => {
+  for (const method of ['initialize', 'tools/list', 'resources/list', 'tools/call', 'resources/read']) {
+    assert.equal(handleRpc({ jsonrpc: '2.0', method }), null);
+  }
+});

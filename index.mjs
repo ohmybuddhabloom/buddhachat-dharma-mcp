@@ -486,7 +486,8 @@ export function handleRpc(msg) {
     return hasId ? jsonRpcError(id, -32600, 'Invalid Request: "method" must be a non-empty string') : null;
   }
 
-  if (method.startsWith('notifications/')) {
+  // JSON-RPC notifications have no id and must not receive a reply.
+  if (!hasId || method.startsWith('notifications/')) {
     return null;
   }
 

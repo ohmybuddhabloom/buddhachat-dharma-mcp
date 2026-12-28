@@ -132,19 +132,15 @@ test('I4: npm pack tarball purity and executable bin permission invariant', () =
   ]);
 });
 
-test('I5: offsite draft ?ch= channel codes comply strictly with official-site analytics sanitizer', () => {
-  const draftPath = path.join(ROOT, 'docs/week1-offsite-distribution-drafts.md');
-  assert.ok(existsSync(draftPath), 'week1-offsite-distribution-drafts.md must exist');
-  const content = readFileSync(draftPath, 'utf8');
-  const matches = [...content.matchAll(/https:\/\/(?:www\.|yuanhui\.)?buddhachat\.online[^\s)"'>`]*\?ch=([a-zA-Z0-9_-]+)/g)];
-  assert.ok(matches.length >= 6, `expected at least 6 tracked links with ?ch=, found ${matches.length}`);
-
-  for (const m of matches) {
-    const code = m[1];
-    assert.equal(
-      sanitizeChannelCode(code),
-      code,
-      `channel code "${code}" is not canonical under official analytics.js sanitizeChannelCode`,
-    );
+test('I5: published documents omit distribution drafts and use canonical channel codes', () => {
+  assert.equal(existsSync(path.join(ROOT, 'docs/week1-offsite-distribution-drafts.md')), false);
+  for (const name of ['README.md', ...readdirSync(path.join(ROOT, 'docs')).filter(x => x.endsWith('.md')).map(x => 'docs/' + x)]) {
+    const content = readFileSync(path.join(ROOT, name), 'utf8');
+    for (const [, code] of content.matchAll(/[?&]ch=([^&\s)"'>`]+)/g)) {
+      assert.equal(sanitizeChannelCode(code), code);
+    }
+  }
+  for (const code of ['a b', 'UPPER', '-start', 'a'.repeat(65), 'path/name', 'bad?']) {
+    assert.notEqual(sanitizeChannelCode(code), code);
   }
 });

@@ -17,69 +17,25 @@ Every tool response includes **Answer-First explanations**, structured **key tak
 
 ---
 
-## Quick Configuration (One-Click Setup)
+## Install from GitHub
 
-### 1. Claude Desktop
-
-Add to your `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`, Windows: `%APPDATA%\Claude\claude_desktop_config.json`):
-
-```json
-{
-  "mcpServers": {
-    "buddhachat-dharma": {
-      "command": "npx",
-      "args": ["-y", "@buddhachat/dharma-mcp"]
-    }
-  }
-}
-```
-
-### 2. Cursor
-
-Add to `.cursor/mcp.json` (project-level) or `~/.cursor/mcp.json` (global):
-
-```json
-{
-  "mcpServers": {
-    "buddhachat-dharma": {
-      "command": "npx",
-      "args": ["-y", "@buddhachat/dharma-mcp"]
-    }
-  }
-}
-```
-
-### 3. Windsurf
-
-Add to `~/.codeium/windsurf/mcp_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "buddhachat-dharma": {
-      "command": "npx",
-      "args": ["-y", "@buddhachat/dharma-mcp"]
-    }
-  }
-}
-```
-
-### 4. Claude Code CLI
-
-```bash
-claude mcp add buddhachat-dharma -- npx -y @buddhachat/dharma-mcp
-```
-
-### 5. Run from Local Source (No npm Required)
+Use Git and Node.js 18 or newer. This package is not yet available from the npm registry. The following commands install a local checkout of the default branch. No dependency installation is required.
 
 ```bash
 git clone https://github.com/ohmybuddhabloom/buddhachat-dharma-mcp.git
 cd buddhachat-dharma-mcp
-npm test
-npm start
+node -p "require('node:path').resolve('index.mjs')"
 ```
 
-And point your client to the local file:
+Copy the printed absolute path into the configuration below. Keep the checkout in place. To check the server, run this in a POSIX shell. A single JSON response should list the three read-only tools.
+
+```bash
+echo '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | node index.mjs
+```
+
+### Claude Desktop, Cursor and Windsurf
+
+Merge this entry into your client’s MCP configuration file. Replace the example path with the path printed above. Use forward slashes or escaped backslashes for Windows paths. If your client cannot find Node.js, replace `node` with the full path to its executable.
 
 ```json
 {
@@ -92,7 +48,17 @@ And point your client to the local file:
 }
 ```
 
----
+### Claude Code
+
+From the checkout directory in a POSIX shell:
+
+```bash
+claude mcp add buddhachat-dharma -- node "$PWD/index.mjs"
+```
+
+## Reading sources
+
+The mantra guide follows [T0251](https://cbetaonline.dila.edu.tw/zh/T0251_001) and [T1060](https://cbetaonline.dila.edu.tw/zh/T1060_001). The classification of consciousnesses follows [T1585, fascicle 2](https://cbetaonline.dila.edu.tw/zh/T1585_002), 7b26–29. The Donghua Chan guide uses [Master Wanxing’s website](https://wanxing.buddhachat.online/). English explanations are paraphrases.
 
 ## Available Tools & Resources
 
@@ -139,7 +105,7 @@ And point your client to the local file:
 - **开箱即用、零外部依赖**：基于 Node.js `>= 18` 原生 ESM，无需 API Key，不产生外网延迟。
 
 ### 快速接入
-将上方 [Claude Desktop / Cursor / Windsurf 配置](#quick-configuration-one-click-setup) 复制到客户端配置中即可使用；或克隆本仓库后运行 `npm test && npm start` 进行本地调试。
+目前尚未在 npm 发布。请按[从 GitHub 安装](#install-from-github)下载源码，复制命令打印出的入口文件绝对路径，填入客户端配置。保留该目录即可运行。
 
 ## License
 
