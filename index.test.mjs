@@ -249,3 +249,21 @@ test('starts stdio MCP server even when invoked via symlink (npx / global bin co
     rmSync(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('Traditional Chinese guides and search include Traditional Chinese body text', () => {
+  const guide = getDharmaGuide('xinjing', 'zh-hant');
+  assert.match(guide.answerFirst, /色不異空/);
+  assert.match(guide.faqs[0].q, /心經/);
+  assert.match(guide.keyPoints.join(''), /無智亦無得/);
+  assert.equal(searchDharmaTopics('心經', 'zh-hant', 1)[0].answerFirst, guide.answerFirst);
+});
+
+test('guides separate scripture from commentary and practice from health promises', () => {
+  assert.match(getDharmaGuide('xinjing', 'zh').keyPoints.join(''), /无智亦无得/);
+  for (const slug of ['jiaolv-yali', 'shimian-neihao']) {
+    const guide = getDharmaGuide(slug, 'zh');
+    const text = JSON.stringify(guide);
+    assert.doesNotMatch(text, /可缓解一般性焦虑|缓解睡前紧张/);
+    assert.match(text, /专业|医生/);
+  }
+});
