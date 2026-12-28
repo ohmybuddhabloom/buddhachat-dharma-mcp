@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "projectName": "buddhachat-dharma-mcp",
+  "testDirs": ["tests"],
+  "minRuns": 160,
+  "maxOpen": 0,
+  "commands": [
+    {
+      "name": "dharma",
+      "cmd": "node",
+      "args": ["--test", "--test-reporter=tap", "tests/dharma.pbt.test.mjs"],
+      "timeoutMs": 120000
+    }
+  ],
+  "enforce": {
+    "zeroUnclassified": true,
+    "zeroUnguardedRules": true,
+    "zeroFakePbt": true,
+    "zeroSourceDrift": true,
+    "zeroUiFailure": true
+  }
+}

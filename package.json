@@ -1,30 +1,58 @@
 {
   "name": "@buddhachat/dharma-mcp",
   "version": "1.0.0",
-  "description": "Official Model Context Protocol (MCP) server for BuddhaChat — search 64 structured trilingual Buddhist & mindfulness guides, FAQs, scriptures, and verified monastic talks.",
+  "description": "Official zero-dependency Model Context Protocol (MCP) server for BuddhaChat — search 64 structured trilingual Buddhist & mindfulness guides, scriptures, FAQs, and canonical Dharma resources.",
   "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
   "bin": {
     "buddhachat-dharma-mcp": "./index.mjs"
   },
+  "files": [
+    "index.mjs",
+    "data/dharma-topics.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "start": "node ./index.mjs",
-    "test": "node --test ./index.test.mjs"
+    "test": "node --test ./index.test.mjs ./test/*.test.mjs",
+    "test:unit": "node --test ./index.test.mjs",
+    "test:property": "node --test ./test/property.test.mjs",
+    "test:formal": "node --test ./test/formal.test.mjs",
+    "test:invariants": "node --test ./test/invariants.test.mjs"
   },
   "keywords": [
     "mcp",
     "mcp-server",
     "model-context-protocol",
+    "claude-desktop",
+    "cursor",
+    "windsurf",
     "buddhism",
     "dharma",
+    "chan",
+    "zen",
     "meditation",
     "mindfulness",
     "sutras",
+    "heart-sutra",
+    "diamond-sutra",
     "buddhachat"
   ],
+  "author": "BuddhaChat <contact@buddhachat.online> (https://www.buddhachat.online/)",
   "homepage": "https://www.buddhachat.online/dharma/en/",
   "repository": {
     "type": "git",
     "url": "https://github.com/ohmybuddhabloom/buddhachat-dharma-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ohmybuddhabloom/buddhachat-dharma-mcp/issues"
   },
   "license": "MIT",
   "engines": {
