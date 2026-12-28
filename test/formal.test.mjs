@@ -96,10 +96,10 @@ test('F1: bounded exhaustive model check of JSON-RPC envelope & method transitio
   }
 
   const methodSpecs = [
-    { method: 'initialize', expectWithId: 'RESULT', expectNoId: 'RESULT' },
+    { method: 'initialize', expectWithId: 'RESULT', expectNoId: 'NULL' },
     { method: 'ping', expectWithId: 'RESULT', expectNoId: 'NULL' },
-    { method: 'tools/list', expectWithId: 'RESULT', expectNoId: 'RESULT' },
-    { method: 'resources/list', expectWithId: 'RESULT', expectNoId: 'RESULT' },
+    { method: 'tools/list', expectWithId: 'RESULT', expectNoId: 'NULL' },
+    { method: 'resources/list', expectWithId: 'RESULT', expectNoId: 'NULL' },
     { method: 'notifications/initialized', expectWithId: 'NULL', expectNoId: 'NULL' },
     { method: 'notifications/cancelled', expectWithId: 'NULL', expectNoId: 'NULL' },
     { method: 'unknown/op', expectWithId: 'METHOD_NOT_FOUND', expectNoId: 'NULL' },

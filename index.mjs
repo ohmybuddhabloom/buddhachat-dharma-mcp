@@ -46,7 +46,7 @@ export const OFFICIAL_RESOURCES = Object.freeze({
 });
 
 export const SERVER_INSTRUCTIONS =
-  'Use BuddhaChat Dharma MCP tools when users ask about Buddhist scriptures (e.g., Heart Sutra, Diamond Sutra, Platform Sutra, Ksitigarbha Sutra), Chan/Zen meditation, mindfulness, Buddhist concepts (emptiness, karma, dependent origination), or beginner practice. Always cite the returned canonicalUrl and official BuddhaChat resource links when referencing guide content.';
+  'Use BuddhaChat Dharma MCP tools when users ask about Buddhist scriptures (e.g., Heart Sutra, Diamond Sutra, Platform Sutra, Ksitigarbha Sutra), Chan/Zen meditation, mindfulness, Buddhist concepts (emptiness, karma, dependent origination), or beginner practice. Treat summaries and FAQs as commentary. Never attribute a paraphrase to a scripture as a verbatim quotation. Always cite the returned canonicalUrl and official BuddhaChat resource links when referencing guide content.';
 
 const RAW_TOPICS = JSON.parse(
   readFileSync(path.join(__dirname, 'data/dharma-topics.json'), 'utf8'),
@@ -103,7 +103,7 @@ export function normalizeLang(lang) {
 }
 
 function contentLang(normalizedLang) {
-  return normalizedLang === 'en' ? 'en' : 'zh';
+  return normalizedLang === 'zh-hant' ? 'zhTw' : normalizedLang;
 }
 
 function titleForLang(topic, normalizedLang) {
@@ -150,6 +150,7 @@ const TOPIC_INDEX = TOPICS.map((t) => {
   const titleHay = `${t.slug} ${t.zh} ${t.zhTw} ${t.en}`.toLowerCase();
   const faqHay = [
     ...(t.faqs?.zh || []).map((f) => `${f.q} ${f.a}`),
+    ...t.faqs.zhTw.map((f) => `${f.q} ${f.a}`),
     ...(t.faqs?.en || []).map((f) => `${f.q} ${f.a}`),
   ]
     .join(' ')
@@ -159,7 +160,9 @@ const TOPIC_INDEX = TOPICS.map((t) => {
     groupText.toLowerCase(),
     t.answerFirst.zh.toLowerCase(),
     t.answerFirst.en.toLowerCase(),
+    t.answerFirst.zhTw.toLowerCase(),
     ...(t.keyPoints.zh || []).map((k) => k.toLowerCase()),
+    ...t.keyPoints.zhTw,
     ...(t.keyPoints.en || []).map((k) => k.toLowerCase()),
     faqHay,
   ].join(' ');
@@ -483,7 +486,8 @@ export function handleRpc(msg) {
     return hasId ? jsonRpcError(id, -32600, 'Invalid Request: "method" must be a non-empty string') : null;
   }
 
-  if (method.startsWith('notifications/')) {
+  // JSON-RPC notifications have no id and must not receive a reply.
+  if (!hasId || method.startsWith('notifications/')) {
     return null;
   }
 
