@@ -40,7 +40,7 @@
 
 ### X-02（Day 5 · 英文 Thread · Heart Sutra 非品牌高意图词）
 - **Tweet 1/3**:
-  > Many beginners read "Form is emptiness, emptiness is form" in the Heart Sutra and assume Buddhism teaches nihilism.
+  > Many beginners encounter the Heart Sutra in English as "Form is emptiness, emptiness is form" and assume Buddhism teaches nihilism.
   >
   > It actually points to the opposite: nothing exists in fixed isolation — thoughts, emotions, and circumstances arise through causes and conditions.
 - **Tweet 2/3**:
@@ -179,4 +179,4 @@
   > - **手机端（BuddhaChat App，支持 iOS / Android）**：如果习惯在手机上把读经、听字幕开示、佛乐静坐和日常佛学问答合在一起用，可以从官网下载页查看版本：  
   >   https://www.buddhachat.online/download?ch=zhihu-w1-xinjing-app
   >
-  > **读《心经》的小方法**：先从头到尾完整读几遍原文（全文只有 260 字），再对照白话理解“观照五蕴皆空”与慈悲心的关系，比一上来死抠单句更容易读通。
+  > **读《心经》的小方法**：先从头到尾完整读几遍原文（全文只有 260 字），再对照白话理解玄奘译本中“照见五蕴皆空”与慈悲心的关系，比一上来死抠单句更容易读通。

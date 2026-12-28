@@ -117,6 +117,7 @@ And point your client to the local file:
 
 - **Official Website**: https://www.buddhachat.online/
 - **Download BuddhaChat App**: [English](https://www.buddhachat.online/download/en) | [中文](https://www.buddhachat.online/download)
+- [BuddhaChat Dharma & Mindfulness on Glama](https://glama.ai/mcp/servers/ohmybuddhabloom/buddhachat-dharma-mcp)
 - **64 Trilingual Dharma Guides**: [English](https://www.buddhachat.online/dharma/en/) | [简体中文](https://www.buddhachat.online/dharma/) | [繁體中文](https://www.buddhachat.online/dharma/zh-hant/)
 - **Online Buddhist Scriptures（在线佛典大全，100+ 经文）**: https://www.buddhachat.online/sutra/
 - **Master Dharma Talk Videos（开示讲堂，1,800+ 字幕视频）**: https://www.buddhachat.online/videos/
