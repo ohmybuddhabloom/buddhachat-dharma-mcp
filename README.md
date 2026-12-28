@@ -19,11 +19,12 @@ Every tool response includes **Answer-First explanations**, structured **key tak
 
 ## Install from GitHub
 
-Use Git and Node.js 18 or newer. This package is not yet available from the npm registry. The following commands install a local checkout of the default branch. No dependency installation is required.
+Use Git and Node.js 18 or newer. This package is not yet available from the npm registry. The following commands select the source revision for this guide. The default branch may still contain the older two-tool version. No dependency installation is required.
 
 ```bash
 git clone https://github.com/ohmybuddhabloom/buddhachat-dharma-mcp.git
 cd buddhachat-dharma-mcp
+git checkout --detach 707c0bcd27f38d9032a4552957a5852bd13f0d67
 node -p "require('node:path').resolve('index.mjs')"
 ```
 
@@ -105,7 +106,7 @@ The mantra guide follows [T0251](https://cbetaonline.dila.edu.tw/zh/T0251_001) a
 - **开箱即用、零外部依赖**：基于 Node.js `>= 18` 原生 ESM，无需 API Key，不产生外网延迟。
 
 ### 快速接入
-目前尚未在 npm 发布。请按[从 GitHub 安装](#install-from-github)下载源码，复制命令打印出的入口文件绝对路径，填入客户端配置。保留该目录即可运行。
+目前尚未在 npm 发布。请按[从 GitHub 安装](#install-from-github)下载源码并切换到指定版本。默认分支可能仍是只提供两个工具的旧版。请复制命令打印出的入口文件绝对路径，填入客户端配置。保留该目录即可运行。
 
 ## License
 
